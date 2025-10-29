@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select User</title>
+</head>
+<body style="font-family:Arial; text-align:center; padding-top:100px;">
+
+<h1 style="color:#4B0082;">Choose User Type</h1>
+
+<button onclick="gotoLogin('Student')" 
+    style="padding:15px 30px; font-size:20px; margin-right:20px; 
+    background:#4B0082; color:white; border:none; border-radius:8px;">
+    Student
+</button>
+
+<button onclick="gotoLogin('Teacher')" 
+    style="padding:15px 30px; font-size:20px; 
+    background:#4B0082; color:white; border:none; border-radius:8px;">
+    Teacher
+</button>
+
+<script>
+function gotoLogin(type){
+    localStorage.setItem("userType", type);  // Storing type
+    window.location.href = "login.html";     // Move to login page
+}
+</script>
+
+</body>
+</html>

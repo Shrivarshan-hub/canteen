@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; padding:40px;">
+
+<h2 style="color:#4B0082;">Live Token Queue</h2>
+
+<p style="font-size:18px;">
+    Next Serving Token: <b style="color:green;" id="nextToken">101</b>
+</p>
+
+<button onclick="serveNext()" 
+        style="padding:10px 20px; background:#4B0082; color:white;
+               border:none; border-radius:5px; font-size:16px;">
+    Serve Next
+</button>
+
+<script>
+let next = 101;
+
+function serveNext() {
+    next++;
+    document.getElementById("nextToken").innerHTML = next;
+}
+</script>
+
+</body>
+</html>

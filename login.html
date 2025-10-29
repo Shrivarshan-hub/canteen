@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login / Register</title>
+</head>
+
+<body style="font-family:Arial; padding:40px;">
+
+<h2 style="color:#4B0082;">Login / Register</h2>
+
+<p style="font-size:18px;">
+You selected: <b id="type"></b>
+</p>
+
+<label style="font-size:18px;">Enter Username:</label><br>
+<input id="username" type="text"
+    style="padding:10px; width:250px; margin-top:10px; font-size:16px;">
+
+<br><br>
+
+<button onclick="proceed()"
+    style="padding:10px 20px; background:#4B0082; color:white;
+           border:none; border-radius:5px; font-size:16px;">
+    Continue
+</button>
+
+<script>
+// Display user type from Page 1
+document.getElementById("type").innerHTML = localStorage.getItem("userType");
+
+function proceed(){
+    let name = document.getElementById("username").value;
+
+    if(name.trim() === ""){
+        alert("Please enter username!");
+        return;
+    }
+
+    // Store username to use in frameset
+    localStorage.setItem("username", name);
+
+    // Move to frameset page
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

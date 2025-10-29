@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family:Arial; background:#4B0082; color:white; margin:0; padding:0;">
+
+<h1 id="welcome" style="padding:15px; text-align:center; margin:0;">
+    Welcome, Guest
+</h1>
+
+<marquee id="marq" style="background:white; color:#4B0082; font-size:20px; padding:10px; font-weight:bold;">
+</marquee>
+
+<script>
+let user = localStorage.getItem("username");
+document.getElementById("welcome").innerHTML = "Welcome, " + user;
+
+// ✅ This is called by order.html after 10 seconds
+function showReadyMessage(token) {
+    document.getElementById("marq").innerHTML = 
+        "🚨 Order Ready! Collect Token Number: " + token + " 🚨";
+}
+</script>
+
+</body>
+</html>

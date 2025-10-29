@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial; padding:40px;">
+
+<h2 style="color:#4B0082;">Place Your Order</h2>
+
+<p style="font-size:18px;">Select Items:</p>
+
+<div style="line-height:30px; font-size:18px;">
+
+    <input type="checkbox" class="food" value="Idli"> Idli<br>
+    <input type="checkbox" class="food" value="Dosa"> Dosa<br>
+    <input type="checkbox" class="food" value="Poori"> Poori<br>
+    <input type="checkbox" class="food" value="Pongal"> Pongal<br>
+    <input type="checkbox" class="food" value="Meals"> Meals<br>
+    <input type="checkbox" class="food" value="Biryani"> Biryani<br>
+
+</div>
+
+<br>
+
+<button onclick="generateToken()" 
+        style="padding:10px 20px; background:#4B0082; color:white;
+               border:none; border-radius:5px; font-size:16px;">
+    Get Token
+</button>
+
+<h3 id="result" style="margin-top:20px; color:green;"></h3>
+
+<script>
+let token = 100;
+
+function generateToken() {
+
+    let selectedItems = [];
+    let foods = document.getElementsByClassName("food");
+
+    for (let i = 0; i < foods.length; i++) {
+        if (foods[i].checked) {
+            selectedItems.push(foods[i].value);
+        }
+    }
+
+    if (selectedItems.length === 0) {
+        alert("Please select at least one item!");
+        return;
+    }
+
+    token++;
+
+    document.getElementById("result").innerHTML =
+        "✅ Order Placed!<br>Your Token Number: <b>" + token + "</b><br><br>" +
+        "Items Ordered: <b>" + selectedItems.join(", ") + "</b>";
+
+    // ✅ After 10 seconds show marquee in header
+    setTimeout(function(){
+        parent.headerFrame.showReadyMessage(token);
+    }, 10000);
+}
+</script>
+
+</body>
+</html>
